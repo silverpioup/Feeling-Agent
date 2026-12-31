@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "language": "zh-CN",
+  "source": "Synthetic speech only. Qwen3-TTS-12Hz-1.7B-VoiceDesign and Base. No personal recordings.",
+  "voices": [
+    {
+      "id": "cheng_soft",
+      "persona": "cheng",
+      "label": "轻甜 · 青梅竹马",
+      "takes": {
+        "near": {
+          "text": "嗯，我在呢。说得乱一点也没关系，你想起什么就说什么。",
+          "sha256": "a2bf6fed902018cc68d4ecff89a65b26e327a1af186a5b1481c5a369ddbe02d5",
+          "model": "VoiceDesign",
+          "instruction": "女，21岁。柔和明净的少女音，音色圆润微甜，一点点气息混在清亮真声里。小小声地说着关心的话，亲近又熟悉，像青梅竹马的朋友。日常普通话闲聊，语调自然细腻，近讲干声。",
+          "seed": 29337,
+          "temperature": 0.73
+        },
+        "soft": {
+          "text": "听着都心疼。刚才那会儿，你该有多难过啊。",
+          "sha256": "d6c4bf39c9b0eb10feae9e98f481090287e2bf93590d3524fe4265a13a6c1a6e",
+          "model": "Base",
+          "instruction": "情绪有点难过，语速缓慢低沉，心疼地安慰正在哭的好朋友。声音温柔、关切、安静。",
+          "seed": 61967,
+          "temperature": 0.712
+        },
+        "bright": {
+          "text": "真的吗？太好了！我刚才还在替你紧张呢。",
+          "sha256": "f7207d9eee2ce76d967728007ff15a4ce4be1b4fe8796de66c8f7b46d5d89cb8",
+          "model": "Base",
+          "instruction": "",
+          "seed": 89353,
+          "temperature": 0.735
+        }
+      }
+    },
+    {
+      "id": "cheng_clear",
+      "persona": "cheng",
+      "label": "清柔 · 邻家",
+      "takes": {
+        "near": {
+          "text": "你来啦。今天过得怎么样呀？我想听听你今天遇到的小事。",
+          "sha256": "9290a20ac91a674e2117d309377d0020a60ae4764f39aa3673bf8c1d8bec201b",
+          "model": "VoiceDesign",
+          "instruction": "一位二十岁的年轻女生，普通话清晰自然，声线柔软微甜，有清澈透明的少女感。就像从小一起长大的邻家女孩，亲昵放松，温柔地笑着和眼前的好朋友说话，轻盈灵动，尾音轻轻落下。",
+          "seed": 17257,
+          "temperature": 0.76
+        },
+        "soft": {
+          "text": "那时候，你心里一定很难受吧。嗯，我陪你。",
+          "sha256": "3ae5c93c1ab8c7e73fc3a62a2dc3e5736b29d516dcc602b0660e2f4325318e4d",
+          "model": "Base",
+          "instruction": "很心疼面前的朋友，用柔软的真声温柔地安慰，靠近一点，慢慢收声。",
+          "seed": 86574,
+          "temperature": 0.705
+        },
+        "bright": {
+          "text": "哇，你选上啦！今天这件事，咱们可得好好庆祝。",
+          "sha256": "c032b4fbfb7bb9c167512099562a2b1974d7ad14018a1659c4132b6dd9d8a246",
+          "model": "Base",
+          "instruction": "自然普通话。二十岁女生，清甜温软的少女音，像青梅竹马的朋友在身边轻轻说话，熟悉又自然。刚听到好消息，惊喜地轻轻扬起声音，带着真切的笑意。",
+          "seed": 91320,
+          "temperature": 0.766
+        }
+      }
+    },
+    {
+      "id": "lin_clear",
+      "persona": "lin",
+      "label": "清朗 · 理工男",
+      "takes": {
+        "near": {
+          "text": "好啊。难得有这么一会儿，咱们就随便聊聊天吧。",
+          "sha256": "767fb860dde48851f361bfaf223a888fd03001281a090f79fff5893ffbe61b26",
+          "model": "VoiceDesign",
+          "instruction": "二十四岁的青年男生，温润清朗的中音，透亮干净，带一点自然的胸腔共鸣，普通话清晰，语速从容。像一位安静亲切的理工科男同学，认真听完朋友的话，带着浅浅的笑温柔地接话。",
+          "seed": 148232,
+          "temperature": 0.73
+        },
+        "soft": {
+          "text": "听着都心疼。刚才那会儿，你该有多难过啊。",
+          "sha256": "79319dd9f6134785e4944c65fb972cf8bc89f833c287ba6fc7a96c707a89244b",
+          "model": "Base",
+          "instruction": "情绪有点难过，语速缓慢低沉，心疼地安慰正在哭的好朋友。声音温柔、关切、安静。",
+          "seed": 60037,
+          "temperature": 0.712
+        },
+        "bright": {
+          "text": "好啊，终于有结果了。这下，你总算能睡个好觉了。",
+          "sha256": "9174cbf6d7492b82398b4411849a20a21f31dda5e11d39444cb563f0a1c7829a",
+          "model": "Base",
+          "instruction": "自然普通话。二十四岁男生，温柔清朗的青年音，中音带一点暖意，像慢热的理工男和好朋友聊天。刚听到好消息，惊喜地轻轻扬起声音，带着真切的笑意。",
+          "seed": 91128,
+          "temperature": 0.766
+        }
+      }
+    },
+    {
+      "id": "lin_deep",
+      "persona": "lin",
+      "label": "温润 · 慢热",
+      "takes": {
+        "near": {
+          "text": "嗯，今天是挺不容易的。先缓一会儿吧，我陪你。",
+          "sha256": "b756f0ea499d33b957134ca43e57e86d2776c6227932c4db6b9b272a41d969b4",
+          "model": "VoiceDesign",
+          "instruction": "男大学生，23岁，日常普通话，青年音，嗓音干净柔和，音色清亮，平实又让人安心。是个腼腆的工科男生，说话慢半拍，真诚，带着自然的温度去关心一个朋友，音尾温柔地落下。",
+          "seed": 136488,
+          "temperature": 0.76
+        },
+        "soft": {
+          "text": "我知道，你已经很努力了。没关系，我们慢慢来。",
+          "sha256": "22e4c1d84427ce96c0e96db52a088b1da84b14d3d9267b74aa97dfcdd1b616b3",
+          "model": "Base",
+          "instruction": "说得很小声，非常温柔体贴。语调有点低落，说得很慢，充满关心。",
+          "seed": 63524,
+          "temperature": 0.712
+        },
+        "bright": {
+          "text": "好啊，终于有结果了。这下，你总算能睡个好觉了。",
+          "sha256": "b9d81800682390af940399b2befa1947a0440cca9daafcdc1c2c6558ec5390e2",
+          "model": "Base",
+          "instruction": "自然普通话。二十四岁男生，温柔清朗的青年音，中音带一点暖意，像慢热的理工男和好朋友聊天。刚听到好消息，惊喜地轻轻扬起声音，带着真切的笑意。",
+          "seed": 91128,
+          "temperature": 0.766
+        }
+      }
+    },
+    {
+      "id": "nuan_lively",
+      "persona": "nuan",
+      "label": "元气 · 爱笑",
+      "takes": {
+        "near": {
+          "text": "好呀，那咱们说好了。你来选歌，我来打拍子。",
+          "sha256": "c46534d4893364e5de438b48d69d94f17157ed3253ac681f99a1d541c9e1fa46",
+          "model": "VoiceDesign",
+          "instruction": "年轻女人，二十三岁，普通话自然，声线轻甜圆润，真声带有一点沙感，音高中等。真情实感地聊天，说话自然，语气有笑意，有活力，富有感染力。",
+          "seed": 110084,
+          "temperature": 0.7
+        },
+        "soft": {
+          "text": "舍不得吧。那几年，它一直在你身边呢。",
+          "sha256": "7ae70cdf2ad03b913b97ff81969b8cf3d7f100de330a91cd48ea02515aefc496",
+          "model": "Base",
+          "instruction": "带着一点点淡淡的哀伤，真心疼惜，放低声音，轻声慢语。很认真，很温柔。",
+          "seed": 63550,
+          "temperature": 0.712
+        },
+        "bright": {
+          "text": "欸，真的吗？好耶！我就知道，咱们肯定能行！",
+          "sha256": "69609c6adfe2c5b8423f893fc2b984a09e215dfeecf62943f3fafb1348035ee4",
+          "model": "Base",
+          "instruction": "朋友盼的事终于成了，声音里都是开心的笑意，说得轻快有起伏。",
+          "seed": 90303,
+          "temperature": 0.705
+        }
+      }
+    },
+    {
+      "id": "nuan_sweet",
+      "persona": "nuan",
+      "label": "俏皮 · 清甜",
+      "takes": {
+        "near": {
+          "text": "等一下，我好像听出来了。刚才那几下，特别像在打鼓。",
+          "sha256": "44c9f22a0d1141fb2790c13301dd06811753702361cdf6c74b1c428f81ed1a7a",
+          "model": "VoiceDesign",
+          "instruction": "女性，24岁，标准普通话。中音区，音色柔美清亮，外向又可亲的南方姑娘。说起一件身边的小事，带着真诚的微笑和分享的喜悦，声音放松、自然亲切。",
+          "seed": 45082,
+          "temperature": 0.7
+        },
+        "soft": {
+          "text": "舍不得吧。那几年，它一直在你身边呢。",
+          "sha256": "d667362c65fb8f829c6ca44cf920f85bc92927993fa153f3d844f66c2fd61c96",
+          "model": "Base",
+          "instruction": "带着一点点淡淡的哀伤，真心疼惜，放低声音，轻声慢语。很认真，很温柔。",
+          "seed": 59690,
+          "temperature": 0.712
+        },
+        "bright": {
+          "text": "哇，太好了！我现在好想拉着你，转上两圈！",
+          "sha256": "04967a4c6c2c93aa1a34f63ab692e0f364ecfb7801cce65f7018b2a5fbf0957b",
+          "model": "Base",
+          "instruction": "开心地笑着说。",
+          "seed": 92271,
+          "temperature": 0.808
+        }
+      }
+    }
+  ]
+}

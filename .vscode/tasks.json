@@ -1,0 +1,24 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Feeling Agent：启动",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "uvicorn", "backend.main:app", "--reload", "--host", "127.0.0.1", "--port", "8000"],
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "custom",
+        "pattern": {"regexp": ".*"},
+        "background": {"activeOnStart": true, "beginsPattern": ".*Uvicorn running.*", "endsPattern": ".*Application startup complete.*"}
+      }
+    },
+    {
+      "label": "Feeling Agent：演示模式",
+      "type": "shell",
+      "command": "$env:DEMO_MODE='true'; .\\.venv\\Scripts\\python.exe -m uvicorn backend.main:app --reload --port 8000",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

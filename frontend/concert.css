@@ -1,0 +1,120 @@
+/* The stage uses the same paper and warm ink as the notebook. */
+#restBtn {
+  display:flex; align-items:center; justify-content:center; width:auto; gap:7px;
+  padding-inline:12px 14px; border-radius:24px; font-size:13px;
+}
+#restBtn i { color:#ffe7b2; }
+#concertMenu,#adultDialog {
+  background:var(--desk-bg); color:var(--ink); border:0; border-radius:20px;
+  width:min(390px,calc(100vw - 28px)); padding:24px 28px 23px;
+  box-shadow:0 22px 80px #25130842; max-height:calc(100dvh - 32px); overflow:auto;
+}
+#concertMenu::backdrop,#adultDialog::backdrop { background:#190f0b5c; }
+#concertMenu header,#adultDialog footer,#nowPlaying,.concert-actions,.concert-volume {
+  display:flex; align-items:center; gap:10px;
+}
+#concertMenu header { justify-content:space-between; }
+#concertMenu h2,#adultDialog h2 { font:400 25px/1.4 var(--serif); }
+#concertMenu header .tool { margin-right:-8px; }
+#concertBy { font-size:14px; margin:4px 0 17px; color:var(--ink-soft); }
+.piece-list { border-block:1px solid var(--border); }
+.piece-list button {
+  min-height:68px; display:grid; grid-template-columns:24px 1fr auto; width:100%;
+  gap:13px; padding:12px 0; align-items:center; text-align:left;
+}
+.piece-list button + button { border-top:1px solid var(--border); }
+.piece-list button:hover,.piece-list i { color:var(--accent); }
+.piece-list small { font-size:12.5px; color:var(--ink-soft); display:block; font-variant-numeric:tabular-nums; }
+.piece-list button>small { color:var(--muted); }
+.piece-list [aria-pressed=true] { color:var(--accent); }
+.concert-volume { font-size:13px; min-height:40px; margin-top:13px; }
+.concert-volume i { width:17px; }
+.concert-volume input { flex:1; cursor:pointer; }
+#quietNote,#adultSettings .empty-note { font-size:12.5px; line-height:1.7; color:var(--ink-soft); }
+#adultDialog p { font-size:14px; margin-top:14px; line-height:1.78; }
+#adultDialog p+p { font-size:13px; color:var(--ink-soft); }
+#adultDialog .row { margin:14px 0 20px; justify-content:flex-start; gap:10px; cursor:pointer; }
+#ageConfirm { margin:0; }
+#adultDialog footer { justify-content:end; gap:18px; font-size:14px; }
+#adultDialog footer button { min-height:42px; }
+#adultEnable { color:var(--accent-ink); padding:8px 17px; background:var(--accent); border-radius:10px; }
+#adultEnable:disabled { cursor:not-allowed; }
+body[data-adult] #settingsButton { color:var(--accent); }
+body[data-adult] #settingsButton::after {
+  content:"18+"; position:absolute; font:600 10px/1.4 var(--sans);
+  transform:translate(-11px,10px); color:var(--accent); background:var(--desk-bg);
+}
+#nowPlaying {
+  position:absolute; left:var(--edge); bottom:calc(var(--edge) + 4px);
+  width:min(370px,calc(100% - 252px)); min-height:78px; gap:8px;
+  justify-content:space-between; padding:13px 13px 15px 18px;
+  background:rgb(26 18 14 / 76%); color:white; overflow:hidden; border-radius:16px;
+  backdrop-filter:blur(16px);
+}
+.concert-detail { flex:1; min-width:0; }
+.concert-detail>div { font-size:12px; display:flex; flex-wrap:wrap; gap:1px 10px; align-items:center; color:#ffe4bc; }
+#pieceTime { font-variant-numeric:tabular-nums; opacity:.93; }
+#verse { display:block; font-size:15px; line-height:1.55; margin-top:2px; }
+#verse strong { color:#ffdc9e; font-weight:500; }
+#verse em { font-style:normal; color:#fffcf6; }
+.concert-actions { gap:0; }
+.concert-actions button:hover { background:#fff2; color:#fff; }
+.song-progress { position:absolute; inset:auto 0 0; background:#ffffff35; height:3px; }
+.song-progress span { display:block; height:100%; background:#ffdda7; transform-origin:0 50%; transform:scaleX(0); }
+body[data-performance] .presence-meta,body[data-performance] #handHint { visibility:hidden; }
+body[data-performance] .stage-vignette { background:linear-gradient(#180d083d,transparent 15%,transparent 85%,#180e0a40); }
+body[data-performance] #restBtn { background:var(--desk-bg); color:var(--ink); }
+body[data-performance] #restBtn i { color:var(--accent); }
+.activity-link { color:var(--accent); padding:4px 0; font-size:14px; display:inline-flex; align-items:center; min-height:40px; gap:8px; }
+.activity-link:hover { text-decoration:underline; text-underline-offset:4px; }
+.expanded .activity-link { color:#ffe0a8; }
+@media (max-width:1120px) {
+  #nowPlaying { width:calc(100% - 237px); max-width:368px; padding-inline:12px 6px; }
+  #restBtn { width:40px; gap:0; padding:0; }
+  #restBtn span { display:none; }
+}
+@media(max-width:932px), (max-height:680px) {
+  #restBtn { width:36px; }
+  #nowPlaying { bottom:var(--edge); width:calc(100% - 184px); }
+  #verse { font-size:13px; }
+  .concert-actions .tool { width:35px; height:36px; }
+}
+@media(max-width:760px), (max-height:630px) {
+  body[data-performance] .stage-bottom { display:none; }
+  #nowPlaying { width:min(395px,calc(100% - var(--edge)*2)); min-height:56px; padding:7px 5px 9px 12px; bottom:9px; border-radius:12px; }
+  #verse { font-size:13px; line-height:1.35; }
+  .concert-detail>div { font-size:11.5px; line-height:1.25; }
+  #nowPlaying .tool { height:38px; width:36px; }
+  .concert-actions [data-icon] { width:17px; }
+  body[data-performance] .stage-tools { bottom:82px; }
+  #concertMenu,#adultDialog { padding:17px 21px 19px; }
+  #concertBy { margin:0 0 12px; }
+}
+@media(max-width:700px) and (max-height:540px) {
+  .stage-tools #restBtn { display:none; }
+  body[data-performance] .stage-tools { display:none; }
+}
+@media(max-height:720px) and (min-width:701px) {
+  .expanded:not(.quiet-view)[data-performance] .desk-pane { bottom:105px; }
+}
+
+/* Keep the full-body footwork visible. The transport occupies the old
+   wordmark's space instead of covering the dancer's feet. */
+body:is([data-performance=dance],[data-performance=both]) .stage-top h1 { visibility:hidden; }
+body:is([data-performance=dance],[data-performance=both]) #nowPlaying {
+  top:var(--edge); bottom:auto; min-height:64px; padding-block:8px 10px;
+}
+body:is([data-performance=dance],[data-performance=both]) .stage-tools button:not(#restBtn):not(:hover):not(:focus-visible) {opacity:.74}
+@media(max-width:1130px) {
+  body:is([data-performance=dance],[data-performance=both]) #nowPlaying { width:min(368px,calc(100% - 242px)); }
+}
+@media (max-width:940px) {
+  body:is([data-performance=dance],[data-performance=both]) .stage-top { visibility:hidden; }
+  body:is([data-performance=dance],[data-performance=both]) #nowPlaying {
+    top:9px; min-height:55px; width:min(395px,calc(100% - var(--edge)*2));
+  }
+}
+@media(max-width:700px) and (max-height:540px) {
+  body:is([data-performance=dance],[data-performance=both]) #nowPlaying {top:3px;padding-block:2px;min-height:40px}
+  body:is([data-performance=dance],[data-performance=both]) #nowPlaying .concert-detail>div {display:none}
+}

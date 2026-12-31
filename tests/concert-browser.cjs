@@ -1,0 +1,103 @@
+// Dedicated ephemeral local instance. No microphones or external requests.
+const { chromium }=require("playwright");
+const assert=require("node:assert/strict");
+const root="http://127.0.0.1:18766";
+const fs=require("node:fs");
+const proof=process.env.CONCERT_PROOF;
+async function run(p){
+  const errors=[], requests=[], events=[];
+  const wait=(pred,arg=null,t=26000)=>p.waitForFunction(pred,arg,{timeout:t});
+  const capture=async name=>{if(proof){fs.mkdirSync(proof,{recursive:true});await p.screenshot({path:proof+"/"+name+".png"})}};
+  p.on("pageerror",e=>errors.push(e.message));
+  p.on("websocket",s=>{
+    s.on("framesent",f=>{const m=JSON.parse(f.payload);if(m.type==="user_text")requests.push(m)});
+    s.on("framereceived",f=>{const m=JSON.parse(f.payload);if(m.type==="error"||m.type==="audio_error")errors.push(m.message);
+        if(m.type!=="chunk")events.push(m)});
+  });
+  await p.route("**/*",async route=>{
+    const u=new URL(route.request().url());
+    if(!["http:","https:"].includes(u.protocol))return route.continue();
+    if(u.origin!==root){errors.push("external");return route.abort()}
+    if(u.pathname!=="/app.js")return route.continue();
+    const resp=await route.fetch();await route.fulfill({response:resp,body:await resp.text()+"\nwindow.qa=state"});
+  });
+  await p.goto(root);
+  const ready=()=>wait(()=>window.qa?.vrm?.vrm&&qa.socket?.ws?.readyState===1&&document.querySelector("#stageLoader.hidden")&&!qa.vrm.motion);
+  const say=async q=>{
+    await p.fill("#messageInput",q);
+    await p.press("#messageInput","Enter");
+    await wait(()=>!qa.turn&&!qa.turnActive&&!qa.speaking,null,39000);
+  };
+  const play=m=>wait(mode=>qa.concert?.current?.started&&qa.vrm.dance?.mode===mode,m);
+  await ready();
+  await wait(async()=>{const h=await(await fetch("/api/health")).json();return h.tts.tts==="ready"&&h.providers[0].ready},null,90000);
+  await p.click("#restBtn");await capture("Menu");
+  await p.click('[data-play="release"]');await play("release");
+  assert.ok(await p.locator("#musicMute").isHidden());
+  assert.equal(await p.evaluate(()=>qa.vrm.framing),"half");
+  await p.mouse.move(190,465);await p.mouse.down();await p.waitForTimeout(2300);await capture("Together");
+  await p.mouse.up();await p.waitForTimeout(650);await capture("LetGo");
+  await p.keyboard.press("Escape");await wait(()=>!qa.concert.active);
+  assert.equal(await p.evaluate(()=>qa.vrm.framing),"portrait");
+  console.log("OK  silent release, press, stop, return");
+  await say("给我唱一首歌吧");await play("sing");
+  await wait(()=>qa.vrm.mouthSmooth>.28&&qa.concert.current.stamp>=3.58);
+  assert.ok(await p.evaluate(()=>qa.vrm.speaking&&qa.vrm.viseme&&qa.concert.current.tracks.length===2));
+  await capture("Cheng");
+  await p.click("#musicPause");
+  const beat=await p.evaluate(()=>qa.vrm.dance.beat);
+  await p.waitForTimeout(520);
+  assert.equal(await p.evaluate(()=>qa.vrm.dance.beat),beat);
+  await p.click("#musicPause");
+  await wait(b=>qa.vrm.dance.beat>b+.44,beat);
+  await p.click("#musicMute");assert.equal(await p.getAttribute("#musicMute","aria-pressed"),"true");
+  await p.click("#musicMute");
+  await p.click("#musicStop");await wait(()=>!qa.vrm.dance&&!qa.vrm.speaking);
+  await say("你刚才唱的是什么歌？");
+  assert.match(await p.locator(".stream-text").last().textContent(),/窗台/);
+  await say("再来一次");await play("sing");
+  console.log("OK  lyric, mouth, audio clock, pause, mute, recollection, repeat");
+  await p.locator(".companion-tab").nth(1).click();await wait(()=>qa.vrm.persona==="lin");await ready();
+  assert.equal(await p.evaluate(()=>qa.concert.active),false);
+  await say("陪我跳一支舞吧。");await play("dance");
+  await wait(()=>qa.vrm.dance.beat>6);
+  assert.ok(await p.evaluate(()=>qa.vrm.framing==="full"&&!qa.vrm.speaking));
+  await capture("Lin");
+  await say("暂停一下");assert.ok(await p.evaluate(()=>qa.concert.current.paused));
+  await say("继续");assert.ok(await p.evaluate(()=>!qa.concert.current.paused));
+  await say("只用文字。今天只想说说，不要唱歌。");
+  assert.equal(await p.evaluate(()=>qa.concert.active),false);
+  await p.locator(".companion-tab").nth(2).click();await wait(()=>qa.vrm.persona==="nuan");await ready();
+  await say("可以边唱边跳吗？");
+  assert.equal(await p.evaluate(()=>qa.concert.active),false);
+  assert.ok(await p.locator(".activity-link").last().isVisible());
+  await say("恢复语音。可以边唱边跳吗？");await play("both");
+  await wait(()=>qa.vrm.dance.beat>6.6&&qa.vrm.mouthSmooth>.25);
+  await capture("Nuan");
+  await say("停一下");
+  assert.equal(await p.evaluate(()=>qa.concert.active),false);
+  console.log("OK  switch, speech preferences, interrupt and vocal dance");
+  await p.click("#soundToggle");
+  await p.click("#settingsButton");assert.equal(await p.isChecked("#adultToggle"),false);
+  await p.click("#adultToggle");assert.equal(await p.isEnabled("#adultEnable"),false);
+  await p.keyboard.press("Escape");assert.equal(await p.isChecked("#adultToggle"),false);
+  await p.click("#adultToggle");await capture("Consent");await p.check("#ageConfirm");await p.click("#adultEnable");
+  await p.click("#drawerClose");
+  await say("双方都是成年人，我和伴侣在亲密关系里性欲差异很大，你怎么看？");
+  assert.ok(requests.at(-1).adult && requests.at(-1).adult_fresh);
+  assert.ok(!events.some(m=>m.type==="checking"));
+  await say("我不想再聊成人话题了。");
+  assert.equal(requests.at(-1).adult_fresh,false);
+  assert.equal(await p.isChecked("#adultToggle"),false);
+  assert.ok(events.some(m=>m.type==="adult_off"));
+  await p.click("#settingsButton");await p.click("#adultToggle");await p.check("#ageConfirm");await p.click("#adultEnable");await p.click("#drawerClose");
+  await say("我今年17岁。");assert.equal(await p.isChecked("#adultToggle"),false);
+  assert.deepEqual(errors,[]);
+  console.log("OK  consent, fresh private thread, exit, age boundary, no external requests");
+}
+(async()=>{
+ const cfg=await(await fetch(root+"/api/config")).json();
+ assert.ok(cfg.local&&cfg.temporary_data&&!cfg.demo_mode);
+ const b=await chromium.launch({channel:"chrome",args:["--mute-audio","--enable-unsafe-swiftshader"]});
+ try{await run(await b.newPage({viewport:{width:1440,height:900}}))}finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

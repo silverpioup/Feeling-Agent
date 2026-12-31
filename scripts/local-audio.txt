@@ -1,0 +1,20 @@
+# Windows x64, CPython 3.12. Install the cu128 torch wheels first.
+faster-qwen3-tts==0.5.4
+qwen-tts-hf==0.1.1.post1
+accelerate==1.12.0
+sherpa-onnx==2.0.4
+transformers==5.15.1
+numpy==2.3.5
+soundfile==0.13.1
+librosa==0.11.0
+onnxruntime==1.32.0
+gradio==6.34.0
+setuptools==80.9.0
+sympy==1.14.0
+huggingface-hub==1.33.0
+safetensors
+einops
+sox
+jinja2
+psutil
+networkx

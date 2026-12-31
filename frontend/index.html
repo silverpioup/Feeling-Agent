@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#faf8f3" />
+    <meta name="description" content="Feeling，和澄、林涧、暖阳聊聊天，写下今天的心情。" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/concert.css" />
+    <title>澄 · 情绪陪伴空间</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three.module.min.js",
+          "@pixiv/three-vrm": "/vendor/three-vrm.module.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body data-scene="lamp">
+    <main class="sanctuary">
+      <section class="stage-pane" aria-label="与伙伴互动">
+        <canvas id="vrmCanvas" aria-label="轻点人物互动，拖动转向，双击复位。也可打开动作册选择动作。"></canvas>
+        <div class="stage-vignette"></div>
+        <div class="stage-loader" id="stageLoader" role="status">
+          <div class="loader-ring"></div><span id="stageLoaderText">正在准备房间…</span>
+        </div>
+        <header class="stage-top">
+          <h1><i data-icon="brand"></i>Feeling</h1>
+          <div class="stage-controls">
+            <button id="placeBtn" type="button" aria-expanded="false" aria-controls="sceneBar" title="选择场景与调整音量">
+              <i data-icon="lamp"></i><span>暖灯书房</span><i data-icon="down"></i>
+            </button>
+            <button id="ambienceBtn" class="tool" type="button" title="打开环境音" aria-pressed="false"><i data-icon="phones"></i></button>
+          </div>
+        </header>
+        <div class="scene-bar popover" id="sceneBar" hidden>
+          <div class="scene-list" role="group" aria-label="选择场景"></div>
+          <label>环境音量<input id="volume" type="range" min="0" max="100" value="65" /></label>
+          <div class="film-tools scene-motion" role="group" aria-label="环境动态">
+            <span>环境动态</span>
+            <button type="button" data-motion="natural">自然</button>
+            <button type="button" data-motion="gentle">轻柔</button>
+            <button type="button" data-motion="still">静止</button>
+          </div>
+          <div class="film-tools">
+            <button type="button" id="qualityBtn" aria-pressed="false"><span>4K 超清</span><small id="resolution"></small></button>
+            <button type="button" id="stillBtn" title="保存 3840 × 2160 的无界面场景静帧"><i data-icon="still"></i>保存 4K</button>
+          </div>
+        </div>
+        <div class="stage-tools">
+          <button id="framingBtn" class="tool" type="button" title="切换为半身"><i data-icon="frame"></i></button>
+          <button id="restBtn" class="tool" type="button" aria-haspopup="dialog" aria-controls="concertMenu" title="松口气 · 唱歌、跳舞和舒展"><i data-icon="music"></i><span>松口气</span></button>
+          <button id="actionBtn" class="tool" type="button" title="打开动作册" aria-expanded="false" aria-controls="actionBook"><i data-icon="touch"></i><span>动作册</span></button>
+          <button id="focusChat" class="tool" type="button" title="收起对话" aria-expanded="true" aria-controls="chatView"><i data-icon="bubble"></i></button>
+          <button id="expandBtn" class="tool" type="button" title="进入沉浸对话" aria-pressed="false"><i data-icon="expand"></i></button>
+        </div>
+        <div id="nowPlaying" hidden role="group" aria-label="放松陪伴">
+          <div class="concert-detail">
+            <div><span id="pieceName"></span> <time id="pieceTime"></time></div>
+            <span id="verse"></span>
+          </div>
+          <div class="concert-actions">
+            <button type="button" id="musicPause" class="tool" title="暂停"><i data-icon="pause"></i></button>
+            <button type="button" id="musicMute" class="tool" title="音乐静音"><i data-icon="volume"></i></button>
+            <button type="button" id="musicStop" class="tool" title="结束放松"><i data-icon="close"></i></button>
+          </div>
+          <div class="song-progress" aria-hidden="true"><span></span></div>
+        </div>
+        <footer class="stage-bottom">
+          <div class="presence-meta">
+            <div class="presence-name-row">
+              <h2 id="companionName">澄</h2>
+              <i class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>
+              <span id="emotionLabel">在听你说</span>
+            </div>
+            <p id="companionTagline"></p>
+          </div>
+          <nav id="companionSwitcher" aria-label="切换陪伴伙伴"></nav>
+        </footer>
+      </section>
+
+      <section class="desk-pane" aria-label="对话与手账">
+        <header class="desk-header">
+          <div class="desk-tabs" role="tablist" aria-label="我的空间">
+            <button class="desk-tab active" id="tabChat" type="button" role="tab" aria-controls="chatView" aria-selected="true"><i data-icon="bubble"></i>对话</button>
+            <button class="desk-tab" id="tabNotebook" type="button" role="tab" aria-controls="notebookView" aria-selected="false"><i data-icon="book"></i>手账</button>
+          </div>
+          <div class="desk-actions">
+            <button class="tool" id="soundToggle" type="button" title="语音回应"><i data-icon="volume"></i></button>
+            <button class="tool" id="clearButton" type="button" title="清空当前画面，重新聊"><i data-icon="new"></i></button>
+            <button class="tool" id="settingsButton" type="button" title="设置"><i data-icon="settings"></i></button>
+          </div>
+        </header>
+        <div class="view-panel" id="chatView" role="tabpanel" aria-labelledby="tabChat">
+          <div class="messages" id="messages" aria-live="polite"></div>
+          <div class="composer-area">
+            <div class="ritual-bar" aria-label="陪伴工具">
+              <button id="ritualBreath" type="button"><i data-icon="wind"></i>慢呼吸</button>
+              <button id="ritualUnpack" type="button"><i data-icon="thread"></i>理思绪</button>
+              <button id="ritualGround" type="button"><i data-icon="leaf"></i>回到当下</button>
+              <button id="ritualListen" type="button"><i data-icon="heart"></i>听我说</button>
+            </div>
+            <form class="composer" id="composer">
+              <textarea id="messageInput" aria-label="输入消息" rows="1" maxlength="4000" placeholder="想到什么，就说什么…"></textarea>
+              <div class="compose-controls">
+                <button type="button" class="mic-btn tool" id="voiceButton" title="点按或长按说话" aria-label="语音输入"><i data-icon="mic"></i></button>
+                <button id="webButton" type="button" class="tool" title="查资料" aria-haspopup="dialog" hidden><i data-icon="globe"></i></button>
+                <label id="asrModeRow" hidden><input type="checkbox" id="asrAutoToggle" />自动语音</label>
+                <span id="status" role="status"></span>
+                <button type="button" class="tool" id="stopTurn" title="打断这次回应" hidden><i data-icon="stop"></i></button>
+                <button type="submit" class="send-btn tool" id="sendButton" aria-label="发送" title="发送"><i data-icon="send"></i></button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- View 2: Companion Notebook (Mood Curve + Remembered Facts + Thought Cards + Journal) -->
+        <div class="view-panel" id="notebookView" role="tabpanel" aria-labelledby="tabNotebook" hidden>
+          <div class="notebook-scroll">
+            <section class="nb-section">
+              <h3>最近的心情</h3>
+              <p class="nb-desc">根据最近的对话整理，轻点圆点可回顾原话。</p>
+              <div class="mood-chart-wrap" id="moodChart"></div>
+            </section>
+
+            <section class="nb-section">
+              <h3>关于你的事</h3>
+              <p id="factsIntro" class="nb-desc">聊天时记住的细节，你可以随时补充或删除。</p>
+              <div class="fact-list" id="factList"></div>
+              <form class="inline-form" id="factForm">
+                <input type="text" id="factKey" maxlength="20" placeholder="主题，如：宠物" required />
+                <input type="text" id="factValue" maxlength="80" placeholder="内容，如：养了一只叫汤圆的橘猫" required />
+                <button class="widget-btn primary" type="submit">记住</button>
+              </form>
+            </section>
+
+            <section class="nb-section">
+              <h3>思绪减负卡</h3>
+              <p class="nb-desc">一起理过的事情，会按时间留在这里。</p>
+              <div class="card-stack" id="thoughtCardList"></div>
+            </section>
+
+            <section class="nb-section">
+              <h3>心情手账</h3>
+              <p class="nb-desc">聊天时说“帮我记下此刻的心情”，就会归档到这里</p>
+              <div class="card-stack" id="journalList"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="action-book" id="actionBook" aria-label="动作册" hidden>
+      <header><h2>动作册</h2><button type="button" class="tool" title="收起动作册" id="closeBook"><i data-icon="close"></i></button></header>
+      <div id="handInvites" role="group" aria-label="一起做个动作">
+        <button type="button" data-pair="hold">牵手</button>
+        <button type="button" data-pair="hug">抱抱</button>
+        <button type="button" data-pair="five">击掌</button>
+        <button type="button" data-pair="fist">碰拳</button>
+      </div>
+      <p id="actionIntro" aria-live="polite"></p>
+      <div id="actionFilter" role="group" aria-label="筛选部位"></div>
+      <div id="actionList"></div>
+    </aside>
+    <dialog id="concertMenu" aria-labelledby="concertTitle">
+      <header><h2 id="concertTitle">松口气</h2>
+        <button id="restClose" class="tool" type="button" title="收起"><i data-icon="close"></i></button>
+      </header>
+      <p id="concertBy"></p>
+      <div class="piece-list">
+        <button type="button" data-play="release"><i data-icon="wind"></i><span>一起松松肩<small>跟着光点舒展，按住再松开</small></span><small>30 秒</small></button>
+        <button type="button" data-play="sing"><i data-icon="music"></i><span>唱给我听<small id="songInfo"></small></span><small class="pieceLength"></small></button>
+        <button type="button" data-play="dance"><i data-icon="steps"></i><span>陪我跳支舞<small id="danceInfo"></small></span><small class="pieceLength"></small></button>
+        <button type="button" data-play="both"><i data-icon="stars"></i><span>边唱边跳<small>跟着旋律动一动</small></span><small class="pieceLength"></small></button>
+      </div>
+      <label class="concert-volume"><i data-icon="volume"></i>音乐音量<input id="musicVolume" type="range" min="0" max="100" value="65" aria-label="音乐音量"></label>
+      <p id="quietNote">松肩不播放音乐。随时可以暂停，按 Esc 结束。</p>
+    </dialog>
+    <dialog id="adultDialog" aria-labelledby="adultTitle">
+      <h2 id="adultTitle">成人话题</h2>
+      <p>成年后，可以更坦率地聊性、欲望、幻想和伴侣间的亲密需要。尊重彼此意愿，你可以随时换话题。</p>
+      <p>仅对当前打开的页面生效，刷新后关闭。文字仍会保存在这台电脑的聊天记录中。</p>
+      <label class="row"><input type="checkbox" id="ageConfirm" />我确认自己已满 18 岁</label>
+      <footer><button id="adultCancel" type="button">取消</button><button id="adultEnable" type="button" disabled>开启本次对话</button></footer>
+    </dialog>
+    <dialog id="lookupDialog" aria-labelledby="lookupTitle">
+      <form id="lookupForm">
+        <header><h2 id="lookupTitle">查资料</h2>
+          <button type="button" class="tool" id="lookupClose" title="关闭查询"><i data-icon="close"></i></button>
+        </header>
+        <div class="lookup-types" role="group" aria-label="资料类型">
+          <button type="button" data-kind="wiki" aria-pressed="true">百科</button>
+          <button type="button" data-kind="weather" aria-pressed="false">天气</button>
+          <button type="button" data-kind="news" aria-pressed="false">资讯</button>
+        </div>
+        <label for="lookupQuery" id="queryLabel">公开关键词</label>
+        <input type="text" id="lookupQuery" maxlength="36" required autocomplete="off" spellcheck="false" aria-describedby="lookupInfo" />
+        <p id="lookupInfo" aria-live="polite"></p>
+        <footer><span>聊天记录和语音留在本机</span><button type="submit">联网查询</button></footer>
+      </form>
+    </dialog>
+
+    <aside class="drawer" id="settingsDrawer" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="设置">
+      <div class="drawer-head">
+        <h2>设置与状态</h2>
+        <button class="tool" id="drawerClose" title="关闭设置" type="button"><i data-icon="close"></i></button>
+      </div>
+      <div class="drawer-body">
+        <section>
+          <h3>声音与交互</h3>
+          <label class="row"><span id="voiceLabel">语音回应</span><input type="checkbox" id="voiceToggle" checked /></label>
+          <label class="row"><span>自动语音（说话即打断）</span><input type="checkbox" id="autoBargeToggle" /></label>
+          <label class="row" id="voiceSelectRow" hidden><span id="voiceOwner">音色</span><select id="voiceSelect"></select></label>
+          <div id="voiceSamples" hidden role="group" aria-label="试听伙伴的声音">
+            <button type="button" id="previewVoice" data-audition="chat" aria-pressed="false">日常</button>
+            <button type="button" data-audition="comfort" aria-pressed="false">安慰</button>
+            <button type="button" data-audition="joy" aria-pressed="false">好消息</button>
+          </div>
+          <p id="voiceDetail" class="empty-note" aria-live="polite">语音音色随伙伴切换。</p>
+        </section>
+        <section id="adultSettings" hidden>
+          <h3>谈话偏好</h3>
+          <label class="row"><span>成人话题 · 18 岁以上</span><input type="checkbox" id="adultToggle" aria-haspopup="dialog" /></label>
+          <p class="empty-note">可以更坦率地聊亲密关系与性。仅本页有效，聊天记录照常保存在本机。</p>
+        </section>
+        <section id="lookupSettings" hidden>
+          <h3>查资料</h3>
+          <label class="row"><span>允许伙伴建议联网查询</span><input type="checkbox" id="suggestLookup" /></label>
+          <p class="empty-note">你也可以点输入框里的地球，或直接说“帮我查一下”。每次联网都由你确认，只查公开关键词。</p>
+        </section>
+        <section>
+          <h3 id="runtimeTitle">运行状态</h3>
+          <div class="status-list" id="statusList" role="status">检测中…</div>
+          <p class="empty-note" id="runtimeInfo" hidden></p>
+        </section>
+        <section>
+          <h3>隐私与本机数据</h3>
+          <button class="row-button" id="exportButton" type="button">导出全部对话与手账（JSON）</button>
+          <button class="row-button danger" id="wipeButton" type="button">清空全部本机记忆与记录</button>
+          <p class="empty-note"><span id="privacyHint">记录保存在本机。使用云端模型或语音服务时，会将需要处理的内容发送到对应服务。</span>危机求助请拨打全国心理援助热线 12356。</p>
+        </section>
+      </div>
+    </aside>
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
